@@ -1,0 +1,10 @@
+[package]
+name = "moop-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+bytes = "1.12.2"
+serde = { version = "1.0.230", features = ["derive"] }
+thiserror = "2.0.24"
+tokio = { version = "1.55.0", default-features = false, features = ["sync"] }

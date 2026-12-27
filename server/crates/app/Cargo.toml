@@ -1,0 +1,27 @@
+[package]
+name = "moop"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false }
+hyper = { version = "1.13.1", default-features = false, features = ["server", "http1", "http2"] }
+hyper-util = { version = "0.1.22", default-features = false, features = ["server-auto", "service", "tokio"] }
+moop-auth = { version = "0.1.0", path = "../auth" }
+moop-chromium = { version = "0.1.0", path = "../chromium" }
+moop-core = { version = "0.1.0", path = "../core" }
+moop-editor = { version = "0.1.0", path = "../editor" }
+moop-files = { version = "0.1.0", path = "../files" }
+moop-http = { version = "0.1.0", path = "../http" }
+moop-monitor = { version = "0.1.0", path = "../monitor" }
+moop-packages = { version = "0.1.0", path = "../packages" }
+moop-terminal = { version = "0.1.0", path = "../terminal" }
+moop-tls = { version = "0.1.0", path = "../tls" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", default-features = false, features = ["rt-multi-thread", "net", "io-std", "io-util", "macros", "sync", "time"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring", "tls12"] }
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["rt", "macros"] }
+tempfile = "3.27.0"

@@ -1,0 +1,8 @@
+[package]
+name = "moop-editor"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+moop-core = { version = "0.1.0", path = "../core" }
+moop-ondemand = { version = "0.1.0", path = "../ondemand" }

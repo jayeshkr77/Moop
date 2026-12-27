@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="20dp"
+            android:paddingBottom="32dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="20dp"
+                android:fontFamily="sans-serif-medium"
+                android:letterSpacing="-0.03"
+                android:text="@string/app_name"
+                android:textColor="@color/text"
+                android:textSize="26sp" />
+
+            <Switch
+                android:id="@+id/power"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/power"
+                android:textColor="@color/text"
+                android:textSize="18sp" />
+
+            <TextView style="@style/Hint" android:text="@string/power_hint" />
+
+            <TextView
+                android:id="@+id/problem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:textColor="@color/danger"
+                android:textIsSelectable="true"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/storage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView style="@style/SectionTitle" android:text="@string/storage_title" />
+
+                <TextView style="@style/Hint" android:text="@string/storage_hint" />
+
+                <TextView
+                    android:id="@+id/allow_storage"
+                    style="@style/TextButton"
+                    android:layout_marginStart="-16dp"
+                    android:text="@string/allow"
+                    android:textColor="@color/accent" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/connect"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/SectionTitle" android:text="@string/address_title" />
+
+                <TextView
+                    android:id="@+id/address"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?android:selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:textColor="@color/text"
+                    android:textSize="21sp" />
+
+                <TextView android:id="@+id/address_hint" style="@style/Hint" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/pending_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/SectionTitle" android:text="@string/pending_title" />
+
+                <TextView style="@style/Hint" android:layout_marginBottom="8dp" android:text="@string/pending_hint" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/pending"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/approved_title"
+                style="@style/SectionTitle"
+                android:text="@string/approved_title"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/none_approved"
+                style="@style/Hint"
+                android:text="@string/none_approved"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/approved"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <moop.phone.ui.OpeningView
+        android:id="@+id/opening"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/background"
+        android:clickable="true" />
+</FrameLayout>

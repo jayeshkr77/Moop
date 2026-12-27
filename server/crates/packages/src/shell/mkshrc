@@ -1,0 +1,29 @@
+# Android's own shell, used until the developer tools are installed.
+. "$MOOP_SHELL/common.sh"
+
+set -o utf8-mode
+HISTFILE=$HOME/.sh_history
+
+_moop_missing() {
+  echo "$1 isn't installed yet. In Moop, open Settings and install the developer tools." >&2
+  return 127
+}
+for _tool in python python3 pip git node npm pkg apt; do
+  command -v $_tool >/dev/null || eval "$_tool() { _moop_missing $_tool; }"
+done
+unset _tool
+# Good enough for simple scripts until the real one is installed.
+command -v bash >/dev/null || bash() { sh "$@"; }
+
+_moop_folder() {
+  case $PWD in
+    "$HOME") REPLY='~' ;;
+    "$HOME"/*) REPLY="~${PWD#"$HOME"}" ;;
+    *) REPLY=$PWD ;;
+  esac
+}
+_moop_mark() { if (( $1 )); then REPLY=$'\e[31m'; else REPLY=$'\e[32m'; fi; }
+
+# A leading \001\r makes \001 the marker around text that takes no space on screen.
+PS1=$'\001\r\001\e]2;${|local s=$?; _moop_folder; return $s;}\a\e[34m\001'
+PS1+=$'${|local s=$?; _moop_folder; return $s;} \001${|local s=$?; _moop_mark $s; return $s;}\001$\001\e[0m\001 '

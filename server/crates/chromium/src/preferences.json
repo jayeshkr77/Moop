@@ -1,0 +1,4 @@
+{
+  "browser": { "custom_chrome_frame": false },
+  "download": { "default_directory": "/storage/emulated/0/Download", "prompt_for_download": true }
+}

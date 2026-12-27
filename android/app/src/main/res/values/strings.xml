@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Moop</string>
+    <string name="opening_description">Moop, mobile desktop</string>
+    <string name="power">Desktop</string>
+    <string name="power_hint">Let approved browsers on your network use this phone</string>
+    <string name="storage_title">Phone storage</string>
+    <string name="storage_hint">Allow access to see your photos, downloads and other files from the desktop.</string>
+    <string name="allow">Allow access</string>
+    <string name="address_title">Open in a browser</string>
+    <string name="address_hint">Tap to copy. Your browser will warn about the certificate the first time.</string>
+    <string name="no_network">Not on a local network</string>
+    <string name="no_network_hint">Connect to Wi-Fi or turn on the hotspot.</string>
+    <string name="pending_title">Waiting for approval</string>
+    <string name="pending_hint">Approve only if the browser shows this code.</string>
+    <string name="approve">Approve</string>
+    <string name="deny">Deny</string>
+    <string name="approved_title">Approved browsers</string>
+    <string name="none_approved">None yet. Open the address above to add one.</string>
+    <string name="approved_since">Since %1$s</string>
+    <string name="revoke">Revoke</string>
+    <string name="revoke_question">Revoke %1$s? It will be disconnected immediately.</string>
+    <string name="cancel">Cancel</string>
+    <string name="copied">Address copied</string>
+    <string name="problem">Something went wrong: %1$s</string>
+    <string name="running">Moop is on</string>
+    <string name="channel_running">Moop is on</string>
+    <string name="channel_requests">Connection requests</string>
+    <string name="wants_to_connect">%1$s wants to connect</string>
+    <string name="tap_to_compare">Tap to compare the code</string>
+</resources>

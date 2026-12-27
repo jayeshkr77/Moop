@@ -1,0 +1,13 @@
+[package]
+name = "moop-terminal"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+bytes = "1.12.2"
+moop-core = { version = "0.1.0", path = "../core" }
+rustix = { version = "1.1.7", features = ["pty", "process", "termios", "stdio"] }
+tokio = { version = "1.55.0", default-features = false, features = ["sync"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"

@@ -1,0 +1,9 @@
+# The shell of the developer tools.
+[ -r "$PREFIX/etc/profile" ] && . "$PREFIX/etc/profile"
+. "$MOOP_SHELL/common.sh"
+
+PROMPT_COMMAND='_moop_status=$?'
+PS1='\[\e]2;\w\a\e[34m\]\w \[\e[$((_moop_status ? 31 : 32))m\]\$\[\e[0m\] '
+
+# Not `&&`, whose failure without such a file would turn the first prompt red.
+if [ -r ~/.bashrc ]; then . ~/.bashrc; fi

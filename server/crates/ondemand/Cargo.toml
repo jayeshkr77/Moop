@@ -1,0 +1,9 @@
+[package]
+name = "moop-ondemand"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+moop-core = { version = "0.1.0", path = "../core" }
+rustix = { version = "1.1.7", features = ["process"] }
+tokio = { version = "1.55.0", default-features = false, features = ["net", "rt", "sync", "time"] }

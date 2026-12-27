@@ -1,0 +1,27 @@
+[package]
+name = "moop-http"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["http1", "http2", "json", "ws", "tokio", "query"] }
+bytes = "1.12.2"
+hyper = { version = "1.13.1", default-features = false, features = ["client", "http1"] }
+hyper-util = { version = "0.1.22", default-features = false, features = ["tokio"] }
+moop-core = { version = "0.1.0", path = "../core" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", default-features = false, features = ["sync", "rt", "macros", "time", "fs", "io-util"] }
+tokio-stream = "0.1.19"
+tokio-util = { version = "0.7.20", features = ["io"] }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+moop-auth = { path = "../auth" }
+moop-monitor = { path = "../monitor" }
+moop-files = { path = "../files" }
+moop-packages = { path = "../packages" }
+moop-terminal = { path = "../terminal" }
+tempfile = "3.27.0"
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros"] }
+tower = { version = "0.5.3", features = ["util"] }

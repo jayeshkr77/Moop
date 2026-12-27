@@ -1,0 +1,12 @@
+[package]
+name = "moop-monitor"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+moop-core = { version = "0.1.0", path = "../core" }
+rustix = { version = "1.1.7", features = ["fs", "param", "process", "thread"] }
+tokio = { version = "1.55.0", default-features = false, features = ["sync"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"
